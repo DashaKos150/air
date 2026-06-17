@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkyLine Airlines — Авиабилеты онлайн</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<!-- ПАНЕЛЬ НАВИГАЦИИ -->
+<nav class="nav">
+  <a href="#" class="nav-logo">Sky<span>Line</span></a>
+  <ul class="nav-links">
+    <li><a href="#search" class="active">Поиск рейсов</a></li>
+    <li><a href="#schedule">Расписание</a></li>
+    <li><a href="#discounts">Скидки</a></li>
+    <li><a href="#mybooking">Мои билеты</a></li>
+    <li><a href="news.html">Новости и акции</a></li>
+    <li><a href="about.html">О нас</a></li>
+  </ul>
+  <a href="#search" class="nav-cta">Купить билет</a>
+</nav>
+
+<!-- СЛОГАН -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">✈ Внутренние рейсы по России</div>
+  <h1>Летите туда, где вас ждут — <em>быстро и выгодно</em></h1>
+  <p class="hero-sub">Прямые рейсы между 8 городами. Лучшие цены на билеты, скидки для пенсионеров, студентов и детей.</p>
+
+  <!-- ПОИСК -->
+  <div class="search-box" id="search">
+    <div class="search-tabs">
+      <button class="stab active" onclick="setClass('economy',this)">Эконом</button>
+      <button class="stab" onclick="setClass('business',this)">Бизнес</button>
+    </div>
+    <div class="search-grid">
+      <div class="field">
+        <label>Откуда</label>
+        <select id="s-origin"><option value="">— Город отправления —</option></select>
+      </div>
+      <div class="field">
+        <label>Куда</label>
+        <select id="s-dest"><option value="">— Город назначения —</option></select>
+      </div>
+      <div class="field">
+        <label>Дата</label>
+        <input type="date" id="s-date">
+      </div>
+      <div class="field">
+        <label>Класс</label>
+        <select id="s-class">
+          <option value="economy">Эконом</option>
+          <option value="business">Бизнес</option>
+        </select>
+      </div>
+      <button class="btn-search" onclick="searchFlights()">🔍 Найти</button>
+    </div>
+  </div>
+</section>
+
+<!-- ПАНЕЛЬ С ИНФО -->
+<div class="stats-bar">
+  <div><div class="stat-num" id="stat-flights">—</div><div class="stat-label">Рейсов в расписании</div></div>
+  <div><div class="stat-num" id="stat-cities">—</div><div class="stat-label">Городов</div></div>
+  <div><div class="stat-num" id="stat-bookings">—</div><div class="stat-label">Бронирований</div></div>
+  <div><div class="stat-num" id="stat-passengers">—</div><div class="stat-label">Пассажиров</div></div>
+</div>
+
+<!-- РЕЗУЛЬТАТЫ -->
+<section class="section" id="results-section">
+  <div class="results-header">
+    <div>
+      <div class="section-label">Результаты поиска</div>
+      <div class="results-count" id="results-count">Загрузка…</div>
+    </div>
+  </div>
+  <div id="results-list"></div>
+</section>
+
+<!-- РАССПИСАНИЕ -->
+<section class="section" id="schedule">
+  <div class="section-label">Актуальное расписание</div>
+  <div class="section-title">Ближайшие рейсы</div>
+  <p class="section-sub">Все предстоящие вылеты из аэропортов SkyLine Airlines</p>
+  <div style="overflow-x:auto">
+    <table class="schedule-table">
+      <thead>
+        <tr>
+          <th>Рейс</th><th>Откуда</th><th>Куда</th>
+          <th>Вылет</th><th>Прилёт</th>
+          <th>Эконом</th><th>Бизнес</th>
+          <th>Статус</th><th>Свободно</th>
+        </tr>
+      </thead>
+      <tbody id="schedule-body">
+        <tr><td colspan="9" class="empty">Загрузка расписания…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- СКИДКИ -->
+<section class="section" id="discounts" style="background:rgba(0,180,216,.03);border-top:1px solid rgba(0,180,216,.08);border-bottom:1px solid rgba(0,180,216,.08)">
+  <div class="section-label">Льготные категории</div>
+  <div class="section-title">Скидки на авиабилеты</div>
+  <p class="section-sub">Специальные тарифы для различных категорий пассажиров. Скидки суммируются с промокодами.</p>
+  <div class="discount-grid" id="discount-grid">
+    <div class="empty">Загрузка…</div>
+  </div>
+</section>
+
+<!-- НАЙТИ СВОЙ БИЛЕТ -->
+<section class="section" id="mybooking">
+  <div class="section-label">Управление бронированием</div>
+  <div class="section-title">Найти свой билет</div>
+  <p class="section-sub">Введите номер бронирования, чтобы проверить статус или отменить рейс.</p>
+  <div class="find-box">
+    <div class="find-row">
+      <div class="input-group" style="flex:1">
+        <label>Номер бронирования</label>
+        <input type="text" id="find-ref" placeholder="AB123456" style="text-transform:uppercase">
+      </div>
+      <button class="btn-search" onclick="findBooking()" style="padding:11px 22px">Найти</button>
+    </div>
+    <div class="booking-result" id="booking-result">
+      <div class="br-title">Информация о бронировании</div>
+      <div class="br-grid" id="br-content"></div>
+      <button class="btn-cancel" id="btn-cancel-booking" onclick="cancelBooking()">Отменить бронирование</button>
+    </div>
+  </div>
+</section>
+
+<!-- ФУТЕР -->
+<footer>
+  <div class="footer-logo">Sky<span>Line</span> Airlines</div>
+  <p>© 2026 SkyLine Airlines. Все права защищены.</p>
+  <p style="font-size:.75rem;color:var(--muted)">SkyLine Airlines — внутренние рейсы по России</p>
+</footer>
+
+<!-- ОФОРМЛЕНИЕ БИЛЕТА -->
+<div class="modal-overlay" id="booking-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h2>Оформление билета</h2>
+    <div class="modal-flight-info" id="modal-flight-info"></div>
+
+    <div class="form-grid">
+      <div class="input-group">
+        <label>Имя</label>
+        <input type="text" id="b-fname" placeholder="Иван">
+      </div>
+      <div class="input-group">
+        <label>Фамилия</label>
+        <input type="text" id="b-lname" placeholder="Иванов">
+      </div>
+      <div class="input-group full">
+        <label>Email</label>
+        <input type="email" id="b-email" placeholder="ivan@example.com">
+      </div>
+      <div class="input-group">
+        <label>Телефон</label>
+        <input type="tel" id="b-phone" placeholder="+7 900 000 00 00">
+      </div>
+      <div class="input-group">
+        <label>Номер паспорта</label>
+        <input type="text" id="b-passport" placeholder="4500 123456">
+      </div>
+      <div class="input-group">
+        <label>Дата рождения</label>
+        <input type="date" id="b-birth">
+      </div>
+      <div class="input-group">
+        <label>Категория пассажира</label>
+        <select id="b-category">
+          <option value="">Загрузка…</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>Способ оплаты</label>
+        <select id="b-payment">
+          <option value="card">Банковская карта</option>
+          <option value="bank_transfer">Банковский перевод</option>
+          <option value="wallet">Электронный кошелёк</option>
+        </select>
+      </div>
+      <div class="full promo-row">
+        <div class="input-group" style="flex:1">
+          <label>Промокод</label>
+          <input type="text" id="b-promo" placeholder="SUMMER2026" style="text-transform:uppercase">
+        </div>
+        <button class="btn-promo" onclick="applyPromo()">Применить</button>
+      </div>
+    </div>
+
+    <div class="price-summary">
+      <div class="ps-row"><span>Базовая цена</span><span id="ps-base">—</span></div>
+      <div class="ps-row"><span>Скидка категории</span><span id="ps-cat-disc">0%</span></div>
+      <div class="ps-row"><span>Промокод</span><span id="ps-promo-disc">—</span></div>
+      <div class="ps-row total"><span>Итого</span><span id="ps-total">—</span></div>
+    </div>
+
+    <button class="btn-confirm" id="btn-confirm" onclick="confirmBooking()">
+      ✈ Оформить билет
+    </button>
+  </div>
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+<script src="../js/app.js"></script>
+</body>
+</html>

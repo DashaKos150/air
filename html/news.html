@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Новости и акции — SkyLine Airlines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/news.css">
+</head>
+<body>
+
+<!-- НАВИГАЦИЯ -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">Sky<span>Line</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Поиск рейсов</a></li>
+    <li><a href="index.html#schedule">Расписание</a></li>
+    <li><a href="news.html" class="active">Новости и акции</a></li>
+    <li><a href="about.html">О нас</a></li>
+  </ul>
+  <a href="index.html#search" class="nav-cta">Купить билет</a>
+</nav>
+
+<!-- СЛОГАН В НАЧАЛЕ -->
+<section class="page-hero">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">🔥 Акции, новости, маршруты</div>
+  <div class="breadcrumb"><a href="index.html">Главная</a> / Новости и акции</div>
+  <h1>Новости и <em>горячие акции</em></h1>
+  <p>Следите за специальными предложениями, новыми маршрутами и важными обновлениями SkyLine Airlines.</p>
+</section>
+
+<!-- ПРОМОКОД БАННЕР -->
+<section class="section" style="padding-bottom:0">
+  <div class="promo-banner">
+    <div>
+      <div class="pb-badge">🔥 Горячее предложение</div>
+      <div class="pb-title">Лето 2026 — летите <em>дешевле</em></div>
+      <div class="pb-desc">Успейте купить билеты по летнему тарифу. Акция действует на все направления при бронировании до 31 июля. Применяется к эконом и бизнес классу.</div>
+    </div>
+    <div class="pb-right">
+      <div class="pb-discount">−20%</div>
+      <div style="color:var(--muted);font-size:.78rem;margin:6px 0 4px">промокод</div>
+      <div class="pb-code-box" onclick="copyPromo(this)" title="Нажмите, чтобы скопировать">SUMMER2026</div>
+      <div class="pb-code-hint">Нажмите, чтобы скопировать</div>
+    </div>
+  </div>
+</section>
+
+<!-- НАЗВАНИЕ -->
+<section class="section">
+  <div class="section-label">Все публикации</div>
+  <div class="section-title">Новости и акции</div>
+
+  <!-- ФИЛЬТРАЦИЯ -->
+  <div class="filter-tabs">
+    <button class="ftab active" onclick="filterNews('all', this)">Все</button>
+    <button class="ftab" onclick="filterNews('promo', this)">Акции</button>
+    <button class="ftab" onclick="filterNews('news', this)">Новости</button>
+    <button class="ftab" onclick="filterNews('route', this)">Маршруты</button>
+  </div>
+
+  <div class="news-grid" id="news-grid">
+
+    <!-- КАРТОЧКА 1 -->
+    <div class="news-card" data-type="promo">
+      <div class="news-thumb news-thumb-promo">
+        <img src="../image/summer.jpg"  alt="Летние скидки">
+        <span class="news-label-chip chip-promo">Акция</span>
+      </div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span>11 июня 2026</span>
+          <span>·</span>
+          <span>Акции</span>
+        </div>
+        <div class="news-title">Летний марафон скидок: −20% по промокоду SUMMER2026</div>
+        <div class="news-excerpt">Специальное летнее предложение на все маршруты. Скидка 20% применяется при бронировании на сайте. Успейте до 31 июля!</div>
+        <a class="news-cta" href="index.html#search">Купить билет →</a>
+      </div>
+    </div>
+
+    <!-- КАРТОЧКА 2 -->
+    <div class="news-card" data-type="route">
+      <div class="news-thumb news-thumb-route">
+        <img src="../image/sochi.jpg"  alt="Летние скидки">
+        <span class="news-label-chip chip-route">Маршруты</span>
+      </div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span>9 июня 2026</span>
+          <span>·</span>
+          <span>Маршруты</span>
+        </div>
+        <div class="news-title">Новый маршрут: Москва — Сочи с увеличенной частотой рейсов</div>
+        <div class="news-excerpt">С 1 июля 2026 года увеличиваем частоту рейсов на курортном направлении: теперь 3 вылета в день. Бронируйте заранее!</div>
+        <a class="news-cta" href="index.html#schedule">Смотреть расписание →</a>
+      </div>
+    </div>
+
+    <!-- КАРТОЧКА 3 -->
+    <div class="news-card" data-type="news">
+      <div class="news-thumb news-thumb-news">
+        <img src="../image/airtop.jpg"  alt="Летние скидки">
+        <span class="news-label-chip chip-news">Новость</span>
+      </div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span>5 июня 2026</span>
+          <span>·</span>
+          <span>Компания</span>
+        </div>
+        <div class="news-title">SkyLine Airlines — лучший региональный перевозчик по версии AviaPremium 2025</div>
+        <div class="news-excerpt">Мы получили престижную премию в категории «Лучший сервис на внутренних линиях». Спасибо нашим пассажирам за доверие!</div>
+        <a class="news-cta" href="about.html">О компании →</a>
+      </div>
+    </div>
+
+    <!-- КАРТОЧКА 4 -->
+    <div class="news-card" data-type="promo">
+      <div class="news-thumb news-thumb-promo">
+        <img src="../image/student.jpg"  alt="Летние скидки">
+        <span class="news-label-chip chip-promo">Акция</span>
+      </div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span>1 июня 2026</span>
+          <span>·</span>
+          <span>Льготы</span>
+        </div>
+        <div class="news-title">Студентам — скидка 15% круглый год</div>
+        <div class="news-excerpt">Предъявите студенческий билет при регистрации и получите постоянную скидку 15% на все направления. Без ограничений по дате.</div>
+        <a class="news-cta" href="index.html#discounts">Подробнее →</a>
+      </div>
+    </div>
+
+    <!-- КАРТОЧКА 5 -->
+    <div class="news-card" data-type="news">
+      <div class="news-thumb news-thumb-news">
+        <img src="../image/newapp.jpg"  alt="Летние скидки">
+        <span class="news-label-chip chip-news">Новость</span>
+      </div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span>27 мая 2026</span>
+          <span>·</span>
+          <span>Технологии</span>
+        </div>
+        <div class="news-title">Обновление онлайн-платформы: новый интерфейс и быстрое бронирование</div>
+        <div class="news-excerpt">Полностью обновили сайт: теперь поиск рейсов и оформление билетов ещё быстрее. Обратная связь — в поддержку.</div>
+        <a class="news-cta" href="#">Читать далее →</a>
+      </div>
+    </div>
+
+    <!-- КАРТОЧКА 6 -->
+    <div class="news-card" data-type="route">
+      <div class="news-thumb news-thumb-route">
+        <img src="../image/ufa.jpg"  alt="Летние скидки">
+        <span class="news-label-chip chip-route">Маршруты</span>
+      </div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span>18 мая 2026</span>
+          <span>·</span>
+          <span>Маршруты</span>
+        </div>
+        <div class="news-title">Уфа в сети SkyLine: открываем новое направление с 15 августа</div>
+        <div class="news-excerpt">С середины августа запускаем рейсы из Москвы в Уфу. Периодичность — 5 раз в неделю, тарифы от 4 200 ₽.</div>
+        <a class="news-cta" href="index.html#search">Забронировать →</a>
+      </div>
+    </div>
+
+    <!-- КАРТОЧКА 7 -->
+    <div class="news-card" data-type="promo">
+      <div class="news-thumb news-thumb-promo">
+        <img src="../image/penc.jpg"  alt="Летние скидки">
+        <span class="news-label-chip chip-promo">Акция</span>
+      </div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span>12 мая 2026</span>
+          <span>·</span>
+          <span>Льготы</span>
+        </div>
+        <div class="news-title">Пенсионерам — 20% скидка на любой рейс</div>
+        <div class="news-excerpt">Действует на все направления и классы обслуживания без ограничений по дате. Просто укажите категорию при бронировании.</div>
+        <a class="news-cta" href="index.html#discounts">Все льготы →</a>
+      </div>
+    </div>
+
+    <!-- КАРТОЧКА 8 -->
+    <div class="news-card" data-type="news">
+      <div class="news-thumb news-thumb-news">
+        <img src="../image/eco.jpg"  alt="Летние скидки">
+        <span class="news-label-chip chip-news">Новость</span>
+      </div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span>5 мая 2026</span>
+          <span>·</span>
+          <span>Экология</span>
+        </div>
+        <div class="news-title">SkyLine запускает программу компенсации углеродного следа</div>
+        <div class="news-excerpt">Каждый пассажир теперь может добровольно компенсировать CO₂ своего перелёта через партнёрскую программу лесовосстановления.</div>
+        <a class="news-cta" href="about.html">О миссии компании →</a>
+      </div>
+    </div>
+
+    <!-- КАРТОЧКА 9 -->
+    <div class="news-card" data-type="promo">
+      <div class="news-thumb news-thumb-promo">
+        <img src="../image/family.jpg"  alt="Летние скидки">
+        <span class="news-label-chip chip-promo">Акция</span>
+      </div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span>28 апреля 2026</span>
+          <span>·</span>
+          <span>Семейный тариф</span>
+        </div>
+        <div class="news-title">Семейный тариф: дети до 12 лет летят за полцены</div>
+        <div class="news-excerpt">При покупке билетов для взрослых пассажиров дети в возрасте до 12 лет получают скидку 50% на все направления.</div>
+        <a class="news-cta" href="index.html#discounts">Узнать подробнее →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ПАНЕЛЬ ПОДПИСКА -->
+  <div class="newsletter-box">
+    <h3>📬 Подписка на новости</h3>
+    <p>Получайте первыми информацию об акциях, новых маршрутах и эксклюзивных промокодах.</p>
+    <div class="nl-form">
+      <input type="email" id="nl-email" placeholder="ваш@email.ru">
+      <button class="btn-search" onclick="subscribeNewsletter()" style="padding:12px 22px">Подписаться</button>
+    </div>
+  </div>
+
+</section>
+
+<!-- ФУТЕР -->
+<footer>
+  <div class="footer-logo">Sky<span>Line</span> Airlines</div>
+  <p>© 2026 SkyLine Airlines. Все права защищены.</p>
+  <p style="font-size:.75rem;color:var(--muted)">SkyLine Airlines — внутренние рейсы по России</p>
+</footer>
+
+
+<div class="toast" id="toast"></div>
+
+<script src="../js/news.js"></script>
+
+</body>
+</html>
